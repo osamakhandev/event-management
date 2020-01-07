@@ -94,6 +94,13 @@ export const router: RouteObject[] = [
                 }
             },
             {
+                path: "account-detail",
+                async lazy() {
+                    const ManageAccount = await import("./components/routes/account/ManageAccount");
+                    return {Component: ManageAccount.default};
+                }
+            },
+            {
                 path: "profile",
                 async lazy() {
                     const ManageProfile = await import("./components/routes/profile/ManageProfile");
