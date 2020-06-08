@@ -159,19 +159,7 @@ const CheckIn = () => {
                     showSuccess(<Trans>{attendee.first_name} <b>checked out</b> successfully</Trans>);
                     playSuccessSound();
                 },
-                onError: (error) => {
-                    playErrorSound();
-                    if (!networkStatus.online) {
-                        showError(t`You are offline`);
-                        return;
-                    }
 
-                    if (error instanceof AxiosError) {
-                        showError(error?.response?.data?.message || t`Unable to check out attendee`);
-                    } else {
-                        showError(t`Unable to check out attendee`);
-                    }
-                }
             });
             return;
         }
