@@ -17,6 +17,8 @@ interface EditAffiliateModalProps {
     onClose: () => void;
 }
 
+
+
 export const EditAffiliateModal = ({affiliateId, onClose}: EditAffiliateModalProps) => {
     const {eventId} = useParams();
     const updateMutation = useUpdateAffiliate();
